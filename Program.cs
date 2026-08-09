@@ -317,6 +317,39 @@ namespace Task5
 
                 return true;
             }
+            public bool HasBorrowedBook(int MemberId, int BookId)
+            {
+                foreach (var member in MembersInfo)
+                {
+                    if (member.MemberId == MemberId)
+                    {
+                        foreach (var book in member.BorrowedBooks)
+                        {
+                            if (book.BookId == BookId)
+                            {
+                                return true;
+                            }
+                        }
+                    }
+                }
+
+                return false;
+            }
+            public int AvailableBooks()
+            {
+                int count = 0;
+
+                foreach (var item in book)
+                {
+                    if (item.isAvailable)
+                    {
+                        count++;
+                    }
+                }
+
+                return count;
+            }
+
 
 
 
@@ -347,6 +380,8 @@ namespace Task5
                     Console.WriteLine("8.Borrow a Book");
                     Console.WriteLine("9.View all Member");
                     Console.WriteLine("10.View all Librarians");
+                    Console.WriteLine("11.Check if Member borrowed a Book");
+                    Console.WriteLine("12.Show number of Available Books");
                     Console.WriteLine("0.EXIT");
                     Console.WriteLine("put your selction");
 
@@ -493,6 +528,34 @@ namespace Task5
                             Console.WriteLine(item.printinfo());
                         }
                         break;
+
+                    case 11:
+                        Console.WriteLine("Put Member ID:");
+                        int CheckMemberId = Convert.ToInt32(Console.ReadLine());
+
+                        Console.WriteLine("Put Book ID:");
+                        int CheckBookId = Convert.ToInt32(Console.ReadLine());
+
+                        if (library.HasBorrowedBook(CheckMemberId, CheckBookId))
+                        {
+                            Console.WriteLine("Yes, this member has borrowed this book.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("No, this member has not borrowed this book.");
+                        }
+
+                        break;
+
+                    case 12:
+                        int availableBooks = library.AvailableBooks();
+
+                        Console.WriteLine($"Available Books: {availableBooks}");
+
+                        break;
+
+
+
                     case 0:
                         Console.WriteLine("Goodbye!");
                         return;
